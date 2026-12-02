@@ -1265,12 +1265,15 @@
       }
 
       // Language-aware download links
+      // ?v= busts the browser cache — GitHub Pages serves PDFs with max-age=600,
+      // so without it a replaced PDF keeps showing the old version.
+      const CV_VERSION = '2026-11-17';
       const cvFile = lang === 'pt'
-        ? 'docs/Iva_Martins_Curriculo_PT.pdf'
-        : 'docs/Iva_Martins_Resume_EN.pdf';
+        ? 'docs/Iva_Martins_Curriculo_PT.pdf?v=' + CV_VERSION
+        : 'docs/Iva_Martins_Resume_EN.pdf?v=' + CV_VERSION;
       const clFile = lang === 'pt'
-        ? 'docs/Iva_Martins_Carta_Apresentacao_PT.pdf'
-        : 'docs/Iva_Martins_Cover_Letter_EN.pdf';
+        ? 'docs/Iva_Martins_Carta_Apresentacao_PT.pdf?v=' + CV_VERSION
+        : 'docs/Iva_Martins_Cover_Letter_EN.pdf?v=' + CV_VERSION;
       document.querySelectorAll('[data-cv-link]').forEach(a => a.setAttribute('href', cvFile));
       document.querySelectorAll('[data-cover-letter-link]').forEach(a => a.setAttribute('href', clFile));
     }
